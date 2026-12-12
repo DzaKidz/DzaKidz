@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.gif">
-  <img src="assets/banner-light.gif" width="100%" alt="Pixel art: an orange cat types at a keyboard until a web page appears on the monitor.">
+  <img src="assets/banner-light.gif" width="100%" alt="Pixel art: an orange cat livestreams its coding from a gaming bedroom, shares its screen, then waves at the camera when the web page is done.">
 </picture>
 
 Hi, I'm Dzaky, a frontend developer from Central Java, Indonesia. I build interfaces with React, Next.js and TypeScript, and I'm working my way into fullstack with Node.js and PostgreSQL. I'm also studying information systems at Universitas Bina Sarana Informatika.
