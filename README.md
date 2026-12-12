@@ -7,17 +7,12 @@ Hi, I'm Dzaky, a frontend developer from Central Java, Indonesia. I build interf
 
 I work as a graphic designer and motion editor too, so I can take a screen from first layout to animation to working code.
 
-## Things I've built
+## Stats
 
-<p align="center">
-  <a href="https://github.com/DzaKidz/Aljami-Cerdas"><img src="assets/card-aljami.svg" width="270" alt="Aljami Cerdas: quizzes answered by hand"></a>
-  <a href="https://github.com/DzaKidz/island-desktop"><img src="assets/card-island.svg" width="270" alt="Island: a live notch for Windows"></a>
-  <a href="https://github.com/DzaKidz/PortfolioV2"><img src="assets/card-portfolio.svg" width="270" alt="PortfolioV2: drag the sun, change the sky"></a>
-</p>
-
-- **[Aljami Cerdas](https://github.com/DzaKidz/Aljami-Cerdas)** is a classroom quiz app for Qur'an schools. Students hold up one, two or three fingers to answer, and the camera reads them on the device. It is fullstack: React on the front, Express and PostgreSQL (PGlite) behind it, and MediaPipe for hand tracking.
-- **[Island](https://github.com/DzaKidz/island-desktop)** puts a notch at the top of the Windows desktop for music, focus sessions, prayer times and a file shelf. Built with Tauri and Rust.
-- **[PortfolioV2](https://github.com/DzaKidz/PortfolioV2)** is my portfolio in Indonesian and English. Built with Next.js, React and Tailwind CSS.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img src="assets/stats-light.svg" width="100%" alt="GitHub stats and the languages I use most, led by TypeScript. Also CSS, HTML, JavaScript, Rust and PL/pgSQL.">
+</picture>
 
 ## What I work with
 
