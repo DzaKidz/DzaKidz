@@ -1,28 +1,29 @@
-# 💫 About Me:
-Hello, I am Dzaky<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Ahmad Dzaky. Graphic design, motion, and the frontend that runs it.">
+</picture>
 
+Hi, I'm Dzaky, a visual creator and frontend developer from Central Java, Indonesia. I started in multimedia: posters and branding first, then motion and video editing, and now the code that puts it all on screen. I'm also studying information systems at Universitas Bina Sarana Informatika.
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/dzakyms_/) 
+## Things I've built
 
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=PrinceDzaky&theme=tokyonight&hide_border=false&include_all_commits=true&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=PrinceDzaky&theme=tokyonight&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=PrinceDzaky&theme=tokyonight&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+<p align="center">
+  <a href="https://github.com/DzaKidz/Aljami-Cerdas"><img src="assets/card-aljami.svg" width="270" alt="Aljami Cerdas: quizzes answered by hand"></a>
+  <a href="https://github.com/DzaKidz/island-desktop"><img src="assets/card-island.svg" width="270" alt="Island: a live notch for Windows"></a>
+  <a href="https://github.com/DzaKidz/PortfolioV2"><img src="assets/card-portfolio.svg" width="270" alt="PortfolioV2: drag the sun, change the sky"></a>
+</p>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=PrinceDzaky&theme=radical&no-frame=false&no-bg=true&margin-w=4)
+- **[Aljami Cerdas](https://github.com/DzaKidz/Aljami-Cerdas)** is a classroom quiz app for Qur'an schools. Students hold up one, two or three fingers to answer, and the camera reads them on the device. Built with React, Express, PostgreSQL (PGlite) and MediaPipe.
+- **[Island](https://github.com/DzaKidz/island-desktop)** puts a notch at the top of the Windows desktop for music, focus sessions, prayer times and a file shelf. Built with Tauri and Rust.
+- **[PortfolioV2](https://github.com/DzaKidz/PortfolioV2)** is my portfolio in Indonesian and English. Built with Next.js, React and Tailwind CSS.
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+## What I work with
 
----
-[![](https://visitcount.itsvg.in/api?id=PrinceDzaky&icon=0&color=0)](https://visitcount.itsvg.in)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
+  <img src="assets/tools-light.svg" width="100%" alt="Design: Illustrator, Photoshop, Figma. Motion: After Effects, Premiere, DaVinci Resolve, Blender. Frontend: TypeScript, React, Next.js, Tailwind CSS. Behind it: Node.js, PostgreSQL, Rust, Tauri, PHP, Python.">
+</picture>
 
-  ## 💰 You can help me by Donating
-  [![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/paypal.me/AhmadDzakyMs) 
+## Say hello
 
-  
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+I'm open to freelance work and collaborations. Reach me on [Instagram](https://instagram.com/dzakyms_), or support my work through [PayPal](https://paypal.me/AhmadDzakyMs).
