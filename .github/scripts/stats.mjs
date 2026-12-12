@@ -1,7 +1,15 @@
-// Draws assets/stats-{light,dark}.svg from public GitHub data. Run: node .github/scripts/stats.mjs
+// Draws assets/stats-{light,dark}.svg from public GitHub data and assets/tools-{light,dark}.svg from TOOLS. Run: node .github/scripts/stats.mjs
 import { writeFileSync } from "node:fs";
 
 const USER = "DzaKidz";
+// Edit this list to change the tools card (and the alt text in README.md).
+const TOOLS = [
+  ["Frontend", "screen", "#8FD3C4", ["TypeScript", "React", "Next.js", "Tailwind CSS"]],
+  ["Backend", "server", "#A9C4EE", ["Node.js", "Express", "PostgreSQL", "PHP", "Python"]],
+  ["Desktop", "gear", "#D3B8EC", ["Rust", "Tauri"]],
+  ["Design", "brush", "#F4D675", ["Illustrator", "Photoshop", "Figma"]],
+  ["Motion", "film", "#F3A988", ["After Effects", "Premiere", "DaVinci Resolve", "Blender"]],
+];
 const headers = { "User-Agent": "profile-stats" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
@@ -68,6 +76,11 @@ const ICONS = {
   book: ["KKKKKKKK.", "KTTTTTTK.", "KTCCCCTK.", "KTTTTTTK.", "KTCCCTTK.", "KTTTTTTK.", "KTTTTTTK.", "KCCCCCCK.", "KKKKKKKK."],
   star: ["....K....", "...KYK...", "KKKKYKKKK", "KYYYYYYYK", ".KYYYYYK.", ".KYYYYYK.", ".KYYKYYK.", "KYKK.KKYK", "KK.....KK"],
   code: ["KKKKKKKKK", "KPPPPPPPK", "KDDDDDDDK", "KDCDDDDDK", "KDDCDDDDK", "KDCDCCDDK", "KDDDDDDDK", "KDDDDDDDK", "KKKKKKKKK"],
+  screen: ["KKKKKKKKK", "KTTTTTTTK", "KDDDDDDDK", "KDCCDCDDK", "KDCDCCCDK", "KDDDDDDDK", "KKKKKKKKK", "...KKK...", "..KKKKK.."],
+  server: ["KKKKKKKKK", "KPPPPPYPK", "KPPPPPPPK", "KKKKKKKKK", "KPPPPPYPK", "KPPPPPPPK", "KKKKKKKKK", "KPPPPPYPK", "KKKKKKKKK"],
+  gear: ["...KKK...", ".KKKPKKK.", ".KPPPPPK.", "KKPKKKPKK", "KPPK.KPPK", "KKPKKKPKK", ".KPPPPPK.", ".KKKPKKK.", "...KKK..."],
+  brush: [".......KK", "......KYK", ".....KYK.", "....KYK..", "..KKYK...", ".KRRK....", "KRRRK....", "KRRK.....", "KKK......"],
+  film: ["KKKKKKKKK", "KCKCKCKCK", "KKKKKKKKK", "KTTTTTTTK", "KTTTYTTTK", "KTTTTTTTK", "KKKKKKKKK", "KCKCKCKCK", "KKKKKKKKK"],
   heart: [".KK.KK.", "KRWKRRK", "KRRRRRK", ".KRRRK.", "..KRK..", "...K..."],
 };
 const COLORS = { K, Y: "#F4CD44", T: "#E8785A", C: "#FFF4E4", P: "#C3B2EE", D: "#3A3050", R: "#E2504A", W: "#FFF1DC" };
@@ -82,6 +95,10 @@ const panel = (x, y, w, h, title, c) =>
   rect(x + 1, y + 1, w - 2, 13, c.title) + rect(x + 1, y + 1, w - 2, 1, c.shine) + rect(x + 1, y + 14, w - 2, 1, K) +
   text(title, x + 7, y + 4, "#FFF9F1");
 const percent = (share) => (share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`);
+
+const CSS = "@keyframes f{from{transform:scaleX(0)}}.fill{transform-origin:9px 0;animation:f 1.6s steps(20) both}@keyframes b{0%,70%,100%{transform:none}80%{transform:translateY(-1px)}}.beat{animation:b 2.4s steps(1) infinite}.bob{animation:b 3s steps(1) infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
+const save = (name, w, h, label, body) =>
+  writeFileSync(`assets/${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${label}"><title>${label}</title><style>${CSS}</style>${body}</svg>\n`);
 
 for (const [theme, c] of Object.entries(THEMES)) {
   const W = 300, H = 144;
@@ -113,7 +130,22 @@ for (const [theme, c] of Object.entries(THEMES)) {
   });
 
   const label = `Contributions in the last year: ${contributions}, ${stats.slice(1).map(([l, v]) => `${l}: ${v}`).join(", ")}. Favorite language: ${top.name}. Languages: ${langs.map((l) => `${l.name} ${percent(l.share)}`).join(", ")}.`.replaceAll("<", "under ");
-  const css = "@keyframes f{from{transform:scaleX(0)}}.fill{transform-origin:9px 0;animation:f 1.6s steps(20) both}@keyframes b{0%,70%,100%{transform:none}80%{transform:translateY(-1px)}}.beat{animation:b 2.4s steps(1) infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
-  writeFileSync(`assets/stats-${theme}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="${label}"><title>${label}</title><style>${css}</style>${out}</svg>\n`);
+  save(`stats-${theme}`, W, H, label, out);
+
+  const rowH = 30, TH = 18 + TOOLS.length * rowH;
+  let tools = panel(0, 0, W, TH, "TOOLS", c);
+  TOOLS.forEach(([name, icon, color, items], i) => {
+    const y = 20 + i * rowH;
+    if (i) tools += rect(8, y - 4, 284, 1, c.line);
+    tools += `<g class="bob" style="animation-delay:${i * 0.6}s">${sprite(ICONS[icon], 8, y, COLORS)}</g>` + text(name, 21, y + 1, c.soft);
+    let cx = 8;
+    for (const item of items) {
+      const w = width(item) + 7;
+      tools += rect(cx + 1, y + 11, w - 2, 12, K) + rect(cx, y + 12, w, 10, K) + rect(cx + 1, y + 12, w - 2, 10, color) + rect(cx + 1, y + 12, w - 2, 1, "#FFFFFF", ' opacity=".5"') + text(item, cx + 4, y + 14, K);
+      cx += w + 3;
+    }
+    if (cx - 3 > 292) throw new Error(`${name} row is too wide by ${cx - 295}px`);
+  });
+  save(`tools-${theme}`, W, TH, TOOLS.map(([name, , , items]) => `${name}: ${items.join(", ")}.`).join(" "), tools);
   console.log(theme, label);
 }
